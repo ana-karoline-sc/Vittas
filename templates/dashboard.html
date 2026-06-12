@@ -1,0 +1,57 @@
+<section id="dashboard" class="panel-section">
+    <div class="section-header">
+        <div>
+            <span class="section-chip">Dashboard</span>
+            <h2>Resumo dos seus agendamentos</h2>
+            <p class="section-subtitle">Acompanhe seus indicadores, visualize a próxima consulta e entenda sua rotina de atendimentos sem excesso visual.</p>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <article class="metric-card glass-card">
+            <span class="metric-label">Consultas Agendadas</span>
+            <strong id="cardAgendadas">0</strong>
+            <small>Inclui consultas reagendadas</small>
+        </article>
+
+        <article class="metric-card glass-card">
+            <span class="metric-label">Consultas Concluídas</span>
+            <strong id="cardConcluidas">0</strong>
+            <small>Atendimentos já realizados</small>
+        </article>
+
+        <article class="metric-card glass-card">
+            <span class="metric-label">Consultas Canceladas</span>
+            <strong id="cardCanceladas">0</strong>
+            <small>Cancelamentos registrados</small>
+        </article>
+
+        <article class="metric-card highlight-card">
+            <span class="metric-label">Próxima Consulta</span>
+            <strong id="cardProxima">Nenhuma</strong>
+            <small id="cardProximaDetalhe">Agende sua próxima visita</small>
+        </article>
+    </div>
+
+    <div class="charts-grid">
+        <article class="chart-card glass-card">
+            <div class="chart-header">
+                <h3>Consultas por especialidade</h3>
+                <span>Visão geral</span>
+            </div>
+            <div class="chart-canvas-wrap">
+                <canvas id="chartEspecialidades"></canvas>
+            </div>
+        </article>
+
+        <article class="chart-card glass-card">
+            <div class="chart-header">
+                <h3>Consultas por mês</h3>
+                <span>Evolução</span>
+            </div>
+            <div class="chart-canvas-wrap">
+                <canvas id="chartMeses"></canvas>
+            </div>
+        </article>
+    </div>
+</section>

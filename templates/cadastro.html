@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Cadastro | VITTA{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+{% endblock %}
+
+{% block content %}
+    <main class="auth-shell">
+        <section class="auth-hero">
+            <div class="auth-brand fade-in-up">
+                <div class="hero-copy compact">
+                    <span class="hero-badge">VITTA</span>
+                    <h1>Crie sua conta e agende em minutos.</h1>
+                    <div class="hero-tags">
+                        <span>Dashboard completo</span>
+                        <span>Cancelamento fácil</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="auth-card glass-card fade-in-up">
+            <div class="auth-card-content">
+                <h2>Criar conta</h2>
+                <p>Cadastre-se para acessar o VITTA</p>
+
+                <form action="{{ url_for('criar_conta') }}" method="POST" class="auth-form">
+                    <input type="text" name="nome" placeholder="Seu nome completo" required>
+                    <input type="email" name="email" placeholder="Seu e-mail" required>
+                    <input type="password" name="senha" placeholder="Crie uma senha" required minlength="6">
+                    <button type="submit" class="primary-button ripple">Criar conta <span>→</span></button>
+                </form>
+
+                <div class="auth-link">
+                    <span>Já possui cadastro?</span>
+                    <a href="{{ url_for('login') }}">Entrar agora</a>
+                </div>
+            </div>
+        </section>
+    </main>
+{% endblock %}

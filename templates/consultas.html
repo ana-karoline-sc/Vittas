@@ -1,0 +1,73 @@
+<section id="consultas" class="panel-section">
+    <div class="section-header center-mobile">
+        <div>
+            <span class="section-chip">Marcar Consulta</span>
+            <h2>Escolha a especialidade, a unidade e o horário disponível.</h2>
+            <p class="section-subtitle">Fluxo simplificado para agendar com menos passos e leitura mais rápida em qualquer tela.</p>
+        </div>
+    </div>
+
+    <div class="schedule-layout">
+        <article class="schedule-card glass-card">
+            <form id="formConsulta" class="schedule-form">
+                <div class="field-grid">
+                    <label>
+                        <span>Especialidade</span>
+                        <select name="especialidade" id="especialidadeSelect" required>
+                            <option value="">Selecione...</option>
+                            {% for specialty in specialties %}
+                                <option value="{{ specialty }}">{{ specialty }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+
+                    <label>
+                        <span>Unidade de Saúde</span>
+                        <select name="unidade" id="unidadeSelect" required>
+                            <option value="">Selecione...</option>
+                            {% for unit in units %}
+                                <option value="{{ unit }}">{{ unit }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+
+                    <label>
+                        <span>Dia</span>
+                        <input type="date" name="data" id="dataConsulta" min="{{ min_date }}" required>
+                    </label>
+
+                    <label>
+                        <span>Horário</span>
+                        <select name="horario" id="horarioSelect" required>
+                            <option value="">Selecione...</option>
+                        </select>
+                    </label>
+                </div>
+
+                <button type="submit" class="primary-button large-button ripple">Confirmar Agendamento ✓</button>
+                <p id="consultaMensagem" class="inline-message"></p>
+            </form>
+        </article>
+
+        <aside id="exames" class="side-info glass-card">
+            <h3>📌 O que levar no dia</h3>
+            <ul>
+                <li>RG ou CPF</li>
+                <li>Cartão do SUS</li>
+                <li>Comprovante de residência</li>
+                <li>Exames anteriores, se houver</li>
+            </ul>
+        </aside>
+    </div>
+
+    <section id="historico" class="history-panel glass-card">
+        <div class="section-header inline">
+            <div>
+                <span class="section-chip">Histórico</span>
+                <h2>Seus agendamentos</h2>
+            </div>
+        </div>
+
+        <div id="listaConsultas" class="history-list"></div>
+    </section>
+</section>

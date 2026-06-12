@@ -1,0 +1,161 @@
+:root {
+    --green-900: #44693b;
+    --green-800: #557b49;
+    --green-700: #6f8d60;
+    --green-500: #7ed957;
+    --green-300: #a8e6a3;
+    --cream-100: #f4f7c5;
+    --yellow-300: #ffd95a;
+    --beige-100: #f4efdd;
+    --beige-200: #ebe5cf;
+    --surface: rgba(255, 251, 239, 0.72);
+    --surface-strong: #f3efde;
+    --text: #45673a;
+    --muted: #6e8565;
+    --shadow: 0 24px 60px rgba(68, 105, 59, 0.14);
+    --shadow-soft: 0 14px 40px rgba(68, 105, 59, 0.10);
+    --radius-xl: 34px;
+    --radius-lg: 24px;
+    --radius-md: 18px;
+    --transition: 220ms ease;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: auto;
+}
+
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    color: var(--text);
+}
+
+.glass-card {
+    background: var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.45s ease both;
+}
+
+.float-soft {
+    animation: floatSoft 4.5s ease-in-out infinite;
+}
+
+.hover-glow:hover {
+    box-shadow: 0 20px 45px rgba(126, 217, 87, 0.22);
+}
+
+.typing-indicator {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.typing-indicator span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green-700);
+    animation: typing 1.2s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, var(--green-800), var(--green-300));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.pulse {
+    animation: pulseGlow 1.8s infinite;
+}
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatSoft {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes typing {
+    0%, 80%, 100% {
+        opacity: 0.35;
+        transform: scale(0.8);
+    }
+    40% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(126, 217, 87, 0.25);
+    }
+    70% {
+        box-shadow: 0 0 0 12px rgba(126, 217, 87, 0);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

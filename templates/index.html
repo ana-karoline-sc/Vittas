@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}VITTA | Dashboard{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% endblock %}
+
+{% block content %}
+    <div class="app-shell" data-min-date="{{ min_date }}">
+        <header class="topbar">
+            <a href="#inicio" class="brand-box">
+                <span>VITTA</span>
+            </a>
+
+            <nav class="topnav">
+                <a href="#inicio" class="nav-pill">Início</a>
+                <a href="#consultas" class="nav-pill">Marcar Consulta</a>
+                <a href="#ia" class="nav-pill">IA Médica</a>
+                <a href="#exames" class="nav-pill">Exames</a>
+                <a href="#historico" class="nav-pill">Histórico</a>
+            </nav>
+
+            <a href="{{ url_for('logout') }}" class="logout-button">Sair</a>
+        </header>
+
+        <main class="content-shell">
+            <section id="inicio" class="hero-section glass-card">
+                <div class="hero-copy fade-in-up">
+                    <span class="section-chip">Olá, {{ usuario.nome.split(' ')[0] }}!</span>
+                    <h1>Sua saúde com mais agilidade, clareza e menos espera.</h1>
+                    <p>Agende consultas, acompanhe horários e resolva tudo com a Vitta IA em uma interface mais simples e objetiva.</p>
+
+                    <div class="hero-actions">
+                        <a href="#consultas" class="primary-button">Marcar consulta</a>
+                        <a href="#ia" class="secondary-button">Abrir Vitta IA</a>
+                    </div>
+
+                    <div class="hero-highlights">
+                        <span>Agendamento rápido</span>
+                        <span>Suporte com IA 24h</span>
+                        <span>Histórico centralizado</span>
+                    </div>
+                </div>
+
+                <div class="hero-visual fade-in-up">
+                    <div class="hero-visual-card">
+                        <span class="hero-badge">Assistente Vitta</span>
+                        <img
+                            src="{{ url_for('static', filename='img/robo-vitta-novo.jpeg') }}"
+                            alt="Robô da Vitta segurando um prontuário"
+                            class="hero-robot"
+                            loading="eager"
+                        >
+                        <p class="hero-visual-caption">Uma experiência mais estável para agendar, consultar horários e acompanhar sua jornada de saúde.</p>
+                    </div>
+                </div>
+            </section>
+
+            {% include 'dashboard.html' %}
+            {% include 'consultas.html' %}
+
+            <section id="ia" class="panel-section">
+                <div class="section-header centered">
+                    <div>
+                        <span class="section-chip">IA Médica</span>
+                        <h2>Vitta IA</h2>
+                        <p class="section-subtitle">Sua assistente 24h para agendar, cancelar, reagendar e consultar horários com mais clareza e estabilidade.</p>
+                    </div>
+                </div>
+
+                <article class="chat-panel glass-card">
+                    <div id="chatMessages" class="chat-messages">
+                        <div class="chat-row bot">
+                            <div class="chat-avatar">IA</div>
+                            <div class="chat-bubble">
+                                Olá! Sou a Vitta IA. Posso te ajudar a agendar uma consulta, cancelar, reagendar e consultar horários disponíveis. Como posso ajudar?
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-replies" id="quickReplies">
+                        {% for reply in quick_replies %}
+                            <button type="button" class="quick-reply">{{ reply }}</button>
+                        {% endfor %}
+                    </div>
+
+                    <form id="chatForm" class="chat-input-bar">
+                        <input type="text" id="chatInput" placeholder="Digite sua mensagem..." autocomplete="off">
+                        <button type="submit" class="send-button">➤</button>
+                    </form>
+                </article>
+            </section>
+        </main>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}
